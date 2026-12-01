@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYM MMBCU 改裝與保養紀錄日誌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div>
+        <h1 class="site-title">SYM MMBCU 改裝與保養日誌</h1>
+        <p class="site-subtitle">白色曼巴｜零件規格、花費與實際騎乘體感紀錄</p>
+      </div>
+      <div class="mileage-badge">
+        目前總里程 <strong>12,450 km</strong>
+      </div>
+    </header>
+
+    <nav class="filter-bar" aria-label="分類篩選">
+      <button class="filter-btn active" data-category="all">全部</button>
+      <button class="filter-btn" data-category="輪胎">輪胎</button>
+      <button class="filter-btn" data-category="避震">避震</button>
+      <button class="filter-btn" data-category="制動">制動</button>
+      <button class="filter-btn" data-category="配件">配件</button>
+      <button class="filter-btn" data-category="保養">保養</button>
+    </nav>
+
+    <main class="log-grid" id="logGrid">
+      <!-- 紀錄由新到舊排列 -->
+      <a href="logs/2026-10-phone-mount.html" class="log-card" data-category="配件">
+        <div class="card-meta">
+          <span class="card-date">2026-10</span>
+          <span class="tag">配件</span>
+        </div>
+        <h2 class="card-title">黑隼磁浮減震手機架</h2>
+        <p class="card-summary">單手拆裝極快，市區坑洞與長途騎乘時手機穩定度明顯提升。</p>
+        <div class="card-cost">NT$ 2,280</div>
+      </a>
+
+      <a href="logs/2026-09-tires-193.html" class="log-card" data-category="輪胎">
+        <div class="card-meta">
+          <span class="card-date">2026-09</span>
+          <span class="tag">輪胎</span>
+        </div>
+        <h2 class="card-title">前後輪更換 193 輪胎</h2>
+        <p class="card-summary">前後統一換裝 193，晴雨天抓地力均衡，過彎傾倒順暢好控。</p>
+        <div class="card-cost">NT$ 3,600</div>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.log-card');
+    const grid = document.getElementById('logGrid');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.dataset.category;
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const match = selected === 'all' || card.dataset.category === selected;
+          card.style.display = match ? 'flex' : 'none';
+          if (match) visibleCount++;
+        });
+
+        const existingEmpty = grid.querySelector('.empty-state');
+        if (existingEmpty) existingEmpty.remove();
+
+        if (visibleCount === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'empty-state';
+          empty.textContent = `目前尚無「${selected}」分類的紀錄。`;
+          grid.appendChild(empty);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
